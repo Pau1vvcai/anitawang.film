@@ -1,0 +1,14 @@
+---
+layout: "base.njk"
+---
+<article class="work-detail">
+    <h2>{{ title }}</h2>
+    <div class="work-meta">
+        <span class="work-category">{{ category }}</span>
+        <span class="work-date">{{ date | cnDate }}</span>
+    </div>
+    <img src="{{ image }}" alt="{{ title }}" class="work-image">
+    <div class="work-description">
+        {{ content | safe }}
+    </div>
+</article>

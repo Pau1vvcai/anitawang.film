@@ -1,0 +1,25 @@
+---
+title: "所有作品"
+layout: "base.njk"
+---
+
+<section class="all-works-page">
+    <h2>所有作品</h2>
+    
+    {% if collections.works and collections.works.length > 0 %}
+        <div class="works-grid">
+            {% for work in collections.works %}
+                <article class="work-card">
+                    <a href="{{ work.url }}">
+                        <img src="{{ work.data.image }}" alt="{{ work.data.title }}">
+                        <h3>{{ work.data.title }}</h3>
+                        <p class="work-category">{{ work.data.category }}</p>
+                        <p class="work-date">{{ work.date | cnDate }}</p>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>暂无作品。</p>
+    {% endif %}
+</section>

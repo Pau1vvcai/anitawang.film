@@ -1,0 +1,31 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "src/images"
+public_folder: "/images"
+
+collections:
+  - name: "works"
+    label: "艺术作品"
+    folder: "src/works"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "创作日期", name: "date", widget: "datetime", default: "", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - { 
+          label: "作品类别", 
+          name: "category", 
+          widget: "select", 
+          options: 
+            - { label: "纪录片", value: "纪录片" }
+            - { label: "平面摄影", value: "平面摄影" }
+            - { label: "时尚摄影", value: "时尚摄影" }
+            - { label: "街头摄影", value: "街头摄影" }
+            - { label: "人像摄影", value: "人像摄影" }
+            - { label: "风景摄影", value: "风景摄影" }
+        }
+      - { label: "作品图片", name: "image", widget: "image" }
+      - { label: "作品描述", name: "description", widget: "text" }
+      - { label: "正文内容", name: "body", widget: "markdown" }

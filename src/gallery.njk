@@ -1,0 +1,33 @@
+---
+title: "作品分类"
+layout: "base.njk"
+pagination:
+  data: collections.worksByCategory
+  size: 1
+  alias: category
+  addAllPagesToCollections: true
+permalink: /gallery/{{ category | slug }}/index.html
+eleventyComputed:
+  title: "{{ category }}作品"
+---
+
+<section class="category-page">
+    <h2>{{ category }}作品</h2>
+    
+    {% set works = collections.worksByCategory[category] %}
+    {% if works and works.length > 0 %}
+        <div class="works-grid">
+            {% for work in works %}
+                <article class="work-card">
+                    <a href="{{ work.url }}">
+                        <img src="{{ work.data.image }}" alt="{{ work.data.title }}">
+                        <h3>{{ work.data.title }}</h3>
+                        <p class="work-date">{{ work.date | cnDate }}</p>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>暂无{{ category }}作品。</p>
+    {% endif %}
+</section>
